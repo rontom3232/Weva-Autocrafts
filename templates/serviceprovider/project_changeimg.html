@@ -1,0 +1,36 @@
+{% extends 'serviceprovider/serviceprovider_layout.html' %}
+{% load static %}
+{% block content %}
+<div class="container-fluid">
+
+          
+       
+<div class="col-lg-7">
+  <div class="card">
+    <div class="card-header">
+      <h4 class="card-title">Add images</h4>
+    </div>
+    <div class="card-body">
+	<form action="{% url 'update_project_changeimg'  %}" enctype="multipart/form-data" method="post">
+		{% csrf_token %}
+        <div class="form-group">
+            <input type="file" name="image" class="form-control" required=""></tr>
+            </div>
+                <input type="hidden" name="proj_id" value="{{proj_id}}">
+
+
+
+</div>
+</div>
+<input type="submit" value="Save" class="btn btn-success">
+
+<input type="reset" value="cancel" class="btn btn-danger">
+</form>
+  <!-- Card -->
+
+    </div>
+</div>
+
+</div>
+
+      {% endblock %}

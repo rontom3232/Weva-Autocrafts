@@ -1,0 +1,55 @@
+{% extends 'serviceprovider/serviceprovider_layout.html' %}
+{% load static %}
+{% block content %}
+<div class="container-fluid">
+    
+    <div class="row">
+      <div class="col-lg-8">
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title">MY PROFILE</h4>
+          </div>
+          <div class="card-body">
+            
+          
+          <div class="comment-widgets scrollable">
+            <table class="table table-bordered">
+              <tr>
+                <td>NAME :</td>
+                <td>{{dlist.name}} </td>
+              </tr>
+              <tr>
+                <td>PHONE NO : </td>
+                <td>{{ dlist.phone_number}}</td>
+              </tr>
+              <tr>
+                <td>ADDRESS : </td>
+                <td>{{ dlist.address}}</td>
+              </tr>
+              <tr>
+                <td>STATE : </td>
+                <td>{{ dlist.state }}</td>
+              </tr>
+              <tr>
+                <td>CITY : </td>
+                <td>{{ dlist.city }}</td>
+              </tr>
+           <tr>
+            <td>DISTRICT : </td>
+            <td>{{ dlist.district }} </td>
+           </tr>
+           <tr>
+            <td>Status</td>
+            <td>{{ dlist.status }}</td>
+           </tr>
+          </table>
+            <form action="{% url 'editprofile' %}">
+            <button type="submit" class=" btn btn-warning">edit</button>
+            </form>
+            </div>
+          </div>
+          </div>
+        </div>
+</div>
+      </div>
+      {% endblock %}

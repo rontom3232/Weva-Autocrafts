@@ -1,0 +1,217 @@
+    {% extends 'customer/customer_layout.html' %}
+    {% load static %}
+    {% block content %}
+    <!-- Container fluid  -->
+        <!-- ============================================================== -->
+        <div class="container-fluid">
+            <!-- ============================================================== -->
+            <!-- Sales Cards  -->
+            <!-- ============================================================== -->
+            <div class="row">
+              <!-- Column -->
+              <div class="col-md-12 col-lg-12 col-xlg-13">
+                <div class="card card-hover"><a href="{% url 'cust_dashboard' %}">
+                  <div class="box bg-cyan text-center">
+                    <h1 class="font-light text-white">
+                      <i class="mdi mdi-view-dashboard"></i>
+                    </h1>
+                    <h6 class="text-white">Dashboard </a></h6>
+                  </div>
+                </div>
+              </div>
+              <!-- Column -->
+              <div class="col-md-12 col-lg-12 col-xlg-13">
+                <div class="card card-hover"><a href="{% url 'profile' %}">
+                  <div class="box bg-success text-center">
+                    <h1 class="font-light text-white">
+                      <i class="mdi mdi-chart-areaspline" ></i>
+                    </h1>
+                    <h6 class="text-dark">My Profile </a></h6>
+                  </div>
+                </div>
+              </div>
+              <!-- Column -->
+              <div class="col-md-12 col-lg-12 col-xlg-13">
+                <div class="card card-hover"><a href="{% url 'service_provider_category' %}">
+                  <div class="box bg-warning text-center">
+                    <h1 class="font-light text-white">
+                      <i class="mdi mdi-collage"></i>
+                    </h1>
+                    <h6 class="text-white">Service Provider </a></h6>
+                  </div>
+                </div>
+              </div>
+              <!-- Column -->
+              <div class="col-md-12 col-lg-12 col-xlg-13">
+                <div class="card card-hover"><a href="{% url 'portfolio' %}">
+                  <div class="box bg-danger text-center">
+                    <h1 class="font-light text-white">
+                      <i class="mdi mdi-border-outside" ></i>
+                    </h1>
+                    <h6 class="text-white"> Project </a></h6>
+                  </div>
+                </div>
+              </div>
+              <!-- Column -->
+              <a
+                  class="sidebartoggler sidebar-link waves-effect waves-dark sidebar-link"
+                  href="javascript:void(0)"
+                  >
+              <div class="col-md-12 col-lg-12 col-xlg-13">
+                <div class="card card-hover">
+                  <div class="box bg-info text-center">
+                    <h1 class="font-light text-white">
+                      <i class="mdi mdi-arrow-all"></i>
+                    </h1>
+                    
+                    <h6 class="text-white">Full Width</h6></a>
+                  </div>
+                </div>
+              </div>
+              <!-- Column -->
+              <!-- Column -->
+              
+              <!-- Column -->
+            </div>
+            <!-- ============================================================== -->
+            <!-- Sales chart -->
+            <!-- ============================================================== -->
+            
+            <!-- ============================================================== -->
+            <!-- Sales chart -->
+            <!-- ============================================================== -->
+            <!-- ============================================================== -->
+            <!-- Recent comment and chats -->
+            <!-- ============================================================== -->
+            <div class="row">
+              <!-- column -->
+              <!-- <div class="col-lg-6">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Latest Posts</h4>
+                  </div>
+                  <div class="comment-widgets scrollable"> -->
+                    <!-- Comment Row -->
+                    <!-- <div class="d-flex flex-row comment-row mt-0">
+                      <div class="p-2">
+                        <img
+                          src="{% static 'admin/assets/images/users/1.jpg' %}"
+                          alt="user"
+                          width="50"
+                          class="rounded-circle"
+                        />
+                      </div>
+                      <div class="comment-text w-100">
+                        <h6 class="font-medium">James Anderson</h6>
+                        <span class="mb-3 d-block"
+                          >Lorem Ipsum is simply dummy text of the printing and
+                          type setting industry.
+                        </span>
+                        <div class="comment-footer">
+                          <span class="text-muted float-end">April 14, 2021</span>
+                          <button
+                            type="button"
+                            class="btn btn-cyan btn-sm text-white"
+                          >
+                            Edit
+                          </button>
+                          <button
+                            type="button"
+                            class="btn btn-success btn-sm text-white"
+                          >
+                            Publish
+                          </button>
+                          <button
+                            type="button"
+                            class="btn btn-danger btn-sm text-white"
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </div> -->
+                    <!-- </div> -->
+                    <!-- Comment Row -->
+                    <!-- <div class="d-flex flex-row comment-row">
+                      <div class="p-2">
+                        <img
+                          src="{% static 'admin/assets/images/users/4.jpg' %}"
+                          alt="user"
+                          width="50"
+                          class="rounded-circle"
+                        />
+                      </div>
+                      <div class="comment-text active w-100">
+                        <h6 class="font-medium">Michael Jorden</h6>
+                        <span class="mb-3 d-block"
+                          >Lorem Ipsum is simply dummy text of the printing and
+                          type setting industry.
+                        </span>
+                        <div class="comment-footer">
+                          <span class="text-muted float-end">May 10, 2021</span>
+                          <button
+                            type="button"
+                            class="btn btn-cyan btn-sm text-white"
+                          >
+                            Edit
+                          </button>
+                          <button
+                            type="button"
+                            class="btn btn-success btn-sm text-white"
+                          >
+                            Publish
+                          </button>
+                          <button
+                            type="button"
+                            class="btn btn-danger btn-sm text-white"
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </div>
+                    </div> -->
+                    <!-- Comment Row -->
+                    <!-- <div class="d-flex flex-row comment-row">
+                      <div class="p-2">
+                        <img
+                          src="{% static 'admin/assets/images/users/5.jpg' %}"
+                          alt="user"
+                          width="50"
+                          class="rounded-circle"
+                        />
+                      </div>
+                      <div class="comment-text w-100">
+                        <h6 class="font-medium">Johnathan Doeting</h6>
+                        <span class="mb-3 d-block"
+                          >Lorem Ipsum is simply dummy text of the printing and
+                          type setting industry.
+                        </span>
+                        <div class="comment-footer">
+                          <span class="text-muted float-end">August 1, 2021</span>
+                          <button
+                            type="button"
+                            class="btn btn-cyan btn-sm text-white"
+                          >
+                            Edit
+                          </button>
+                          <button
+                            type="button"
+                            class="btn btn-success btn-sm text-white"
+                          >
+                            Publish
+                          </button>
+                          <button
+                            type="button"
+                            class="btn btn-danger btn-sm text-white"
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div> -->
+                <!-- Card -->
+              </div>
+            </div>
+          </div>
+    {% endblock %}

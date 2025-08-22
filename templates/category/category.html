@@ -1,0 +1,81 @@
+{% extends 'admin/admin_layout.html' %}
+{% load static %}
+{% block content %}
+<div class="container-fluid">
+   
+    <div class="row">
+      <!-- column -->
+      <div class="col-lg-7">
+        <div class="card">
+          
+            <div class="card-header">
+            <h4 class="card-title">List Category</h4>
+          </div>
+          <div class="card-body">
+          <table class="table table-bordered">
+            <thead>
+            <tr>
+              <th>SI No</th>             
+              <th>category name</th>
+			  <th>Actions</th>
+			</tr>
+    </thead>
+    <tbody>
+				{% for c in clist %}
+				<tr>
+					<td>{{forloop.counter}} </td>
+					<td>{{c.cat_name}} </td>
+					<td>
+						<a href="{% url 'cat_edit' c.cat_id  %}" class="btn btn-info">edit</a>
+						<a href="{% url 'cat_delete' c.cat_id  %}" class="btn btn-warning">delete</a>
+					</td>
+				</tr>
+				{% endfor %}
+				
+
+</tbody>
+</table>
+</div>
+</div>
+          
+        <!-- Card -->
+</div>
+<div class="col-lg-5">
+  <div class="card">
+    <div class="card-header">  <h4 class="card-title">Add Category</h4></div>
+    
+    <div class="card-body">
+   
+	<form action="{% url 'save_cat' %}" method="post">
+		{% csrf_token %}
+    <div class="mb-3 mt-3">
+    <label class="form-label">Category Name</label>
+    <input type="text" name="cname" class="form-control"  required="" /> 
+</div>
+</div>
+<div class="card-footer">
+<div class="mb-3 mt-3">
+<input type="submit" value="Save" class="btn btn-success">
+
+<input type="reset" value="cancel" class="btn btn-danger">
+</div>
+</form>
+</div>
+  <!-- Card -->
+</div>
+</div>
+</div>
+</div>
+
+
+
+</div>
+    
+</div>
+{% endblock %}
+
+
+
+
+
+

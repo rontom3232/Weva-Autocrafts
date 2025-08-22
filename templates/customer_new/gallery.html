@@ -1,0 +1,51 @@
+{% extends 'customer_new/customer_layout.html' %}
+{% load static %}
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- column -->
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-header" style="background-color: rgb(129, 196, 8);">
+                    <h4 class="card-title">Gallery</h4>
+                </div>
+                <div class="card-body">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="{% url 'cust_dashboard' %}">Home</a></li>
+                            <li class="breadcrumb-item"><a href="{% url 'ser_prov' %}">Service Provider</a></li>
+                         
+                            <li class="breadcrumb-item"><a href="{% url 'ser_prov' %}">Projects </a></li>
+                            <li class="breadcrumb-item"><a href="{% url 'ser_prov' %}">Portfolio Details </a></li>
+                           
+                                      <li class="breadcrumb-item active" aria-current="page">Gallery</li>
+                        </ol>
+                    </nav>
+
+                    <div class="row g-4 py-5">
+                        <div class="col-lg-12 col-xl-12">
+                            <div class="p-4 rounded bg-light" style="max-width: 100%;">
+                                <div class="row align-items-center">
+                                    <div class="col-4">
+                                    
+                                        <!-- <img src="{% static 'home/img/best-product-1.jpg' %}" class="img-fluid rounded-circle w-100" alt=""> -->
+                                        {% for r in clist %}
+                                         <img src="{% get_media_prefix %}/{{r.image_name}}" width="250" height="250">
+                                      </div>
+                                   
+                                    <div class="col-4">
+                              <br>
+                                    {% endfor %}
+                                  
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+    {% endblock %}

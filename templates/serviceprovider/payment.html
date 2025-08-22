@@ -1,0 +1,70 @@
+{% extends 'serviceprovider/serviceprovider_layout.html' %}
+{% load static %}
+{% block content %}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+<script>
+  $(document).ready(function(){
+jQuery('#package').change(function(){
+var package_id=jQuery(this).val();
+//console.log(package_id);
+jQuery.ajax({
+  url: '{% url "pack" %}',
+  method:'get',
+  data:{
+    package_id:package_id
+  },
+  dataType:'html',
+  Type:'get',
+  success:function(responds){
+jQuery("#rate").val(responds)
+  },
+  error:function(x,y,z){
+    alert(y)
+  }
+})
+})
+
+
+  })
+</script>
+<div class="container-fluid">
+    
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title">PAYMENT</h4>
+          </div>
+          <div class="card-body">
+          
+          <form action="{% url 'update_payment' %}" method="post">
+            {% csrf_token %}
+          <div class="comment-widgets scrollable">
+            <label>PACKAGE : </label>
+            <select name="package" id="package" class="form-control" required="">
+                <option >select</option>
+                {% for p in packlist %}
+                <option value="{{p.package_id}}" >{{p.packagename}}</option>
+                {% endfor %}
+            </select><br>
+            <label>RATE : </label>
+            <input class='form-control' type="text" class="form-control" name="rate" id="rate" required="">
+            <label>NAME :</label>
+            <input type="text" name="aname" class="form-control" required=""> <br> 
+            <label>CARD NO :</label>
+            <input type="text" name="card_no" class="form-control" required=""><br>
+            
+            <input type="hidden" name="package_id" value="{{package_id}}">
+          
+            <button type="submit" class="btn btn-success">save</button>
+            <button type="reset" class=" btn btn-danger">cancel</button>
+
+            </form>
+            
+           
+          </div>
+        </div>
+
+      </div>
+      {% endblock %}

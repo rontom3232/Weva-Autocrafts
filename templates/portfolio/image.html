@@ -1,0 +1,55 @@
+{% extends 'admin/admin_layout.html' %}
+{% load static %}
+{% block content %}
+<div class="container-fluid">
+    <!-- ============================================================== -->
+    <!-- Sales Cards  -->
+    <!-- ============================================================== -->
+  
+    <!-- ============================================================== -->
+    <!-- Sales chart -->
+    <!-- ============================================================== -->
+    
+    <!-- ============================================================== -->
+    <!-- Sales chart -->
+    <!-- ============================================================== -->
+    <!-- ============================================================== -->
+    <!-- Recent comment and chats -->
+    <!-- ============================================================== -->
+    <div class="row">
+      <!-- column -->
+      <div class="col-lg-12">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Portfolio</h3>
+          </div>
+          <div class="card-body">
+            <u><h4>view details</h4></u>
+      </div><h5>
+       
+       <table class="table table-bordered">
+        <tr> <th><b>portfolio name :</th></b><td>{{portfolio.p_name }}</td></tr>
+        <tr>
+        <th>Image</th>
+        <th>Actions</th>
+        
+        <th>Status</th>
+    </tr>
+       
+      {% for r in gallery_list %}
+ <tr><td><img src="{% get_media_prefix %}/{{r.image_name}}" alt="Uploaded Image" width="70" height="70"></td>
+ 
+ <td>
+  <a href="{% url 'reason' r.gallery_id %}" class="btn btn-danger">reject</a>
+  <a href="{% url 'approve_image' r.gallery_id %}" class="btn btn-info">approve</a></td>
+<td>{{r.status}}</td>
+</tr>
+      
+      {% endfor %}
+   
+    </table>
+        <!-- Card -->
+</div></div>
+</div></div>
+
+{% endblock %}

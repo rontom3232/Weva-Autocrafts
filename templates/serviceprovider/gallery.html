@@ -1,0 +1,68 @@
+{% extends 'serviceprovider/serviceprovider_layout.html' %}
+{% load static %}
+{% block content %}
+<div class="container-fluid">
+  
+    <div class="row">
+      <div class="col-lg-7">
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title">IMAGES</h4>
+          </div>
+          <div class="card-body">
+            
+          <tbody>
+          <table class="table table-bordered">
+            <tr>
+              <th>Image</th>
+              <th>Status</th>
+			  <th>Actions</th>
+			</tr>
+				{% for g in gallery %}
+				<tr>
+					<td><img src="{% get_media_prefix %}/{{g.image_name}}" alt="Uploaded Image" width="90" height="90"><br>
+                        <a href="{% url 'gallery_changeimg' g.gallery_id %}" class="btn btn-warning">Change image</a>
+                    </td>
+                    
+                    <td>{{g.status}}</td>
+					<td>	
+					<a href="{% url 'delete_image' g.gallery_id %}" class="btn btn-warning">delete</a>
+
+					</td>
+				</tr>
+                {% endfor %}
+              </tbody>
+</table>
+</div>
+</div>
+          
+       
+</div>
+<div class="col-lg-5">
+  <div class="card">
+    <div class="card-header">
+      <h4 class="card-title">Add images</h4>
+    </div>
+    <div class="card-body">
+	<form action="{% url 'add_image' %}" enctype="multipart/form-data" method="post">
+		{% csrf_token %}
+        <div class="form-group">
+            <input type="file" name="image" class="form-control" required=""></tr>
+            </div>
+                <input type="hidden" name="port_id" value="{{port_id}}">
+
+
+
+</div>
+</div>
+<input type="submit" value="Upload" class="btn btn-success">
+
+<input type="reset" value="cancel" class="btn btn-danger">
+</form>
+  <!-- Card -->
+
+    </div>
+</div>
+
+
+      {% endblock %}

@@ -1,0 +1,77 @@
+{% load static %}
+<!--A Design by W3layouts 
+Author: W3layout
+Author URL: http://w3layouts.com
+License: Creative Commons Attribution 3.0 Unported
+License URL: http://creativecommons.org/licenses/by/3.0/
+-->
+<!DOCTYPE html>
+<html>
+<head>
+<title>Registration</title>
+<!-- Meta tag Keywords -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="keywords" content="Course Registration Form Responsive Widget,Login form widgets, Sign up Web forms , Login signup Responsive web form,Flat Pricing table,Flat Drop downs,Registration Forms,News letter Forms,Elements" />
+<script type="application/x-javascript"> addEventListener("load", function() { setTimeout(hideURLbar, 0); }, false);
+function hideURLbar(){ window.scrollTo(0,1); } </script>
+<!-- Meta tag Keywords -->
+<link href="{% static 'reg/css/style.css' %}" rel="stylesheet" type="text/css" media="all" />
+<!-- js -->
+<!-- //js -->
+<!-- web-fonts -->
+<link href="//fonts.googleapis.com/css?family=Roboto:300,400,500,700" rel="stylesheet">
+<!-- //web-fonts --> 
+</head>
+<body>
+	<!-- banner --> 
+<div class="video"> 
+	<div class="center-container">
+	    <div class="w3ls-agileinfo">
+			<h1>  Registration Form </h1>	
+		</div>
+		 <div class="bg-agile">
+			<div class="login-form">	
+				<form action="{% url 'custom_reg' %}" method="post">
+					{% csrf_token %}
+					<input type="text"  name="Name" placeholder="Full Name" pattern="([A-Z][a-z]*)(\s[A-Z][a-z]*)*" title="Each word should start with a capital letter and contain only letters"/>
+					<input type="text"  name="Number" placeholder="Phone Number" required="" pattern="[6-9][0-9]{9}" />
+					<input type="text"  name="Address" placeholder="Address" required="" />
+					<input type="text"  name="State" placeholder="State" required="" pattern="([A-Z][a-z]*)(\s[A-Z][a-z]*)*" title="Each word should start with a capital letter and contain only letters"/>
+					
+			
+					
+						<select class="form-control" name="District">
+							<option>District</option>
+							<option>Kottayam</option>
+							<option>Ernakulam</option>
+							<option> Kozhikode</option>
+							
+						</select>
+						<input type="text"  name="city" placeholder="City" required="" pattern="([A-Z][a-z]*)(\s[A-Z][a-z]*)*" title="Each word should start with a capital letter and contain only letters"/>
+						<input type="email"  name="Email" placeholder="Email" required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" title="Enter a valid email address"/>
+						<input type="password"  name="password" placeholder="Password" required pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}"  title="Must contain at least one number, one uppercase letter, one lowercase letter, one special character, and be at least 8 characters long."/>
+						
+						
+						{% if messages %}
+						{% for m in messages %}
+						<div class="alert {{m.tags}}">
+							<h5 style="color: white;">{{m}}</h5>
+						</div>
+						{% endfor %}
+						{% endif %}
+					
+					<input type="submit" value="Submit">
+				</form>	
+			</div>	
+		</div>
+	<!-- //banner --> 
+	 <!--copyright-->
+		<div class="copy w3ls">
+		    <p>&copy; . All Rights Reserved  | Design by Weva Autocrafts </p>
+	    </div>
+	<!--//copyright-->
+	</div>	
+</div>	
+</body>
+</html>

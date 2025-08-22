@@ -1,0 +1,79 @@
+{% extends 'serviceprovider/serviceprovider_layout.html' %}
+{% load static %}
+{% block content %}
+<div class="container-fluid">
+    <!-- ============================================================== -->
+    <!-- Sales Cards  -->
+    <!-- ============================================================== -->
+    <div class="row">
+      <!-- Column --> 
+      <div class="col-md-6 col-lg-2 col-xlg-3">
+        <div class="card card-hover">
+
+          <div class="box bg-cyan text-center">
+            <a href="{% url 'serviceprovider_dashboard' %}">
+            <h1 class="font-light text-white">
+              <i class="material-symbols-outlined" id="a">home </i>
+            </h1>
+            <h6 class="text-white">Dashboard</h6></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column -->
+      
+      <div class="col-md-6 col-lg-2 col-xlg-3">
+        <div class="card card-hover">
+
+          <div class="box bg-success text-center">
+            <a href="{% url 'myprofile' %}">
+            <h1 class="font-light text-white">
+              <i class="mdi mdi-account-circle"></i>
+            </h1>
+            <h6 class="text-white"> My Profile</h6></a>
+          </div>
+        </div>
+      </div>
+      <!-- Column -->
+      {% if request.session.pstatus == 'paid' %}
+      <div class="col-md-6 col-lg-2 col-xlg-3">
+        <div class="card card-hover">
+
+          <div class="box bg-warning text-center">
+            <a href="{% url 'projects' %}">
+            <h1 class="font-light text-white">
+              <i class="mdi mdi-collage"></i>
+            </h1>
+            <h6 class="text-white">Services</h6></a>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+      <!-- Column -->
+      <div class="col-md-6 col-lg-2 col-xlg-3">
+        <div class="card card-hover">
+
+          <div class="box bg-danger text-center">
+            <a href="{% url 'payment' %}">
+            <h1 class="font-light text-white">
+              <i class="mdi mdi-credit-card"></i>
+            </h1>
+            <h6 class="text-white"> Payment</h6></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+    <!-- ============================================================== -->
+    <!-- Sales chart -->
+    <!-- ============================================================== -->
+    
+    <!-- ============================================================== -->
+    <!-- Sales chart -->
+    <!-- ============================================================== -->
+    <!-- ============================================================== -->
+    <!-- Recent comment and chats -->
+    <!-- ============================================================== -->
+      <!-- column -->
+      
+      {% endblock %}

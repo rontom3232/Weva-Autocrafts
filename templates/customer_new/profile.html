@@ -1,0 +1,73 @@
+{% extends 'customer_new/customer_layout.html' %}
+{% load static %}
+{% block content %}
+<div class="container-fluid">
+<div class="row">
+    <!-- column -->
+    <div class="col-lg-12">
+      <div class="card">
+        <div class="card-header " style="background-color: rgb(129, 196, 8);">
+            <h4 class="card-title">My Profile</h4></div>
+        <div class="card-body">
+            
+            
+
+    <table class="table" ui-jq="footable" ui-options='{"paging": {
+        "enabled": true
+      },
+      "filtering": {
+        "enabled": true
+      },
+      "sorting": {
+        "enabled": true
+        }}'>
+<tr>
+   <td> Name:</td> <td>{{ rlist.name }}</td>
+</tr>
+<tr>
+   <td>Email:</td>  <td>{{ rlist.email }}</td>
+</tr>
+<tr>
+    <td>Phone Number: </td> <td>{{ rlist.phone_number }}</td>
+</tr>
+<tr>
+   <td>  State:</td> <td>{{ rlist.state }}</td>
+</tr>
+<tr>
+    <td> District:</td> <td>{{ rlist.district }}</td>
+</tr>
+<tr>
+    <td> City:</td><td>{{ rlist.city }}</td>
+</tr>
+<tr>
+    <td>Status:</td><td>{{rlist.status}}</td>
+</tr>
+    </table>
+  
+  
+
+
+
+        <style>
+            .button-container {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 2vh; /* Full viewport height to center vertically */
+            }
+            .btn-success {
+                background-color: rgb(129, 196, 8);
+                font-size: 1.0rem; /* Increase font size */
+                padding: 15px 18px; /* Increase padding */
+            }
+        </style>
+    
+    <body>
+        <div class="button-container">
+            <form action="{% url 'edit' %}" method="post">
+                {% csrf_token %}
+                <button type="submit" name="edit" class="btn btn-success"> Edit </button>
+            </form>
+        </div>
+    
+{% endblock %}

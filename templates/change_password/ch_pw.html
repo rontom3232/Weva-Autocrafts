@@ -1,0 +1,36 @@
+{% extends 'customer/customer_layout.html' %}
+{% load static %}
+{% block content %}
+<div class="container-fluid">
+<div class="row">
+    <!-- column -->
+    <div class="col-lg-6">
+      <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Change Password</h4>
+<div>
+
+<form action="{% url 'ch_password' %}" method="post">
+{% csrf_token %}
+
+
+<br>
+<div class="form-group">
+<label>
+    New Password:
+</label>
+<input type="password" name="new_pw" class="form-control" required pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}" title="Must contain at least one number, one uppercase letter, one lowercase letter, one special character, and be at least 8 characters long.">
+</div>
+<br>
+<div class="form-group">
+<label>
+    Confirm Password:
+</label>
+<input type="password" name="c_pw" class="form-control"><br>
+</div>
+<input type="submit"class="btn btn-success">  
+<input type="reset"class="btn btn-danger">
+</form>
+</div>
+        </div></div></div></div></div>
+{% endblock %}

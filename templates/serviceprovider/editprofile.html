@@ -1,0 +1,46 @@
+{% extends 'serviceprovider/serviceprovider_layout.html' %}
+{% load static %}
+{% block content %}
+<div class="container-fluid">
+    
+    <div class="row">
+      <div class="col-lg-4">
+        <div class="card">
+          <div class="card-header">
+            <h4 class="card-title">EDIT PROFILE</h4>
+          </div>
+          <div class="card-body">
+          <div class="comment-widgets scrollable">
+            <form action="{% url 'save_editprofile' %}" method="post" enctype="multipart/form-data">
+              {% csrf_token %}
+            NAME :
+            <input type="text"  name="Name" value="{{slist.name}}" required="" class="form-control" pattern="^([A-Z][a-z]*)(\s[A-Z][a-z]*)*$" />
+            PHONE NUMBER :
+            <input type="text"  name="Number"  value="{{slist.phone_number}}" pattern="[6-9][0-9]{9}" required="" class="form-control" />
+            
+            ADDRESS : 
+            <input type="text"  name="Address" value="{{slist.address}}" required=""  class="form-control"/>
+            
+            STATE :
+            <input type="text"  name="State" value="{{slist.state}}" pattern="[A-Za-z\s]+" required=""  class="form-control"/>
+            CITY :
+            <input type="text"  name="City" value="{{slist.city}}" pattern="[A-Za-z\s]+" required="" class="form-control"/>
+            DISTRICT :
+            <select class="form-control" name="District" required="">
+              <option value="" disabled selected>Choose district</option>
+                <option value="Kottayam">Kottayam</option>
+                <option value="Ernakulam">Ernakulam</option>
+                <option value="Kozhikode"> Kozhikode</option>
+                
+            </select><br>
+            <button class="btn btn-warning" type="submit">save</button>
+            <button class="btn btn-warning" type="reset">cancel</button>
+            <input type="hidden" name="rid" value="{{slist.reg_id}}" required="" class="form-group">
+            
+           </form>
+          </div>
+        </div>
+      </div>
+
+      </div>
+      {% endblock %}

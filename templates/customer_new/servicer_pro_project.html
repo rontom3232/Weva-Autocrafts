@@ -1,0 +1,58 @@
+{% extends 'customer_new/customer_layout.html' %}
+{% load static %}
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- column -->
+        <div class="col-lg-12">
+            
+            <div class="card">
+                <div class="card-header" style="background-color: rgb(129, 196, 8);">
+                    <h4 class="card-title">Project </h4>
+                </div>
+                <div class="card-body">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="{% url 'cust_dashboard' %}">Home</a></li>
+                            <li class="breadcrumb-item"><a href="{% url 'ser_prov' %}">Service Provider</a></li>
+                 
+                                      <li class="breadcrumb-item active" aria-current="page">Projects</li>
+                        </ol>
+                    </nav>
+                    <!-- <form action="{% url 'ser_pro_cat' %}" method="post">
+                        {% csrf_token %}
+                        <select name="op">
+                            <option value="">Select</option>
+                            {% for r in clist %}
+                                <option value="{{ r.cat_id }}">{{ r.cat_name }}</option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit" class="btn btn-warning">Search</button>
+                    </form> -->
+                    <div class="row g-4 py-5">
+                        {% for r in rlist %}
+                            <div class="col-lg-6 col-xl-4">
+                                <div class="p-4 rounded bg-light">
+                                    <div class="row align-items-center">
+                                        <div class="col-6">
+                                            <img src="{% get_media_prefix %}/{{r.image_name}}" width="150" height="350" class="img-fluid rounded-circle w-100" alt="">
+                                        </div>
+                                        <div class="col-6">
+                                            <a href="#" class="h5">{{ r.proj_title }}</a>
+                                            <h4 class="mb-3"></h4>
+                                           
+                                            <a href="{% url 'portfolio' r.proj_id %}" class="btn border border-secondary rounded-pill px-3 text-primary">
+                                            <i class="fa fa-plus me-2 text-primary"></i> View Portfolio </a>
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

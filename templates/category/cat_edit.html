@@ -1,0 +1,39 @@
+{% extends 'admin/admin_layout.html' %}
+{% load static %}
+{% block content %}
+
+
+<div class="col-lg-5">
+    <div class="card">
+      <div class="card-body">
+        <h4 class="card-title">Add Category</h4>
+      </div>
+      <form action="{% url 'update_cat' %}" method="post">
+          {% csrf_token %}
+          <div class="form-group">
+      <label>Category Name</label>
+      
+      <input type="text" name="cname" value="{{cdata.cat_name}}" class="form-control">
+      <input type="hidden" name="cat_id" value="{{cdata.cat_id}}" class="form-control">
+
+  
+    </div>
+  
+  </div>
+  <input type="submit" value="Save" class="btn btn-success">
+  
+  <input type="reset" value="cancel" class="btn btn-danger">
+  </form>
+    <!-- Card -->
+  </div>
+</div>
+</div>
+</div>
+
+
+
+</div>
+    
+</div>
+
+{% endblock %}

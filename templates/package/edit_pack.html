@@ -1,0 +1,36 @@
+{% extends 'admin/admin_layout.html' %}
+{% load static %}
+{% block content %}
+
+
+<div class="col-lg-5">
+    <div class="card">
+      <div class="card-body">
+        <h4 class="card-title">Add Package</h4>
+      </div>
+      <form action="{% url 'update_pack' %}" method="post">
+          {% csrf_token %}
+          <div class="form-group">
+      Category Name
+      
+      <input type="text" name="cname" value="{{plist.packagename}}" class="form-control"><br>
+      <input type="hidden" name="package_id" value="{{plist.package_id}}" >
+      Duration
+      <input type="text" name="dur" value="{{plist.duration}}" class="form-control"><br>
+      Rate
+      <input type="text" name="rate" value="{{plist.rate}}" class="form-control"><br>
+      Actions
+      <input type="text" name="actions" value="{{plist.actions}}" class="form-control">
+
+  </div>
+  
+  
+  </div>
+  <input type="submit" value="Save" class="btn btn-warning">
+  
+  <input type="reset" value="cancel" class="btn btn-danger">
+  </form>
+    <!-- Card -->
+  </div>
+
+{% endblock %}

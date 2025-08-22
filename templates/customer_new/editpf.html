@@ -1,0 +1,50 @@
+{% extends 'customer_new/customer_layout.html' %}
+{% load static %}
+{% block content %}
+<div class="container-fluid">
+<div class="row">
+    <!-- column -->
+    <div class="col-lg-12">
+      <div class="card">
+        <div class="card-header" style="background-color: rgb(129, 196, 8);">
+        <h4 class="card-title">Edit Profile</h4></div>
+        <div class="card-body">
+          
+            <form action="{% url 'edits' %}" method="post">
+            <div class="form-group">
+                Name: 
+                <input type="text" name="new_name" placeholder="Name" value="{{ rlist.name }}" class="form-control" pattern="([A-Z][a-z]*)(\s[A-Z][a-z]*)*" title="Each word should start with a capital letter and contain only letters">
+                </div>
+                
+                <div class="form-group">
+                Address:
+                <input type="text" name="new_address" placeholder="Address" value="{{ rlist.address }}" class="form-control" >
+              </div>
+              <div class="form-group">
+                Phone Number: 
+                <input type="text" name="new_phno" placeholder="Phone Number" value="{{ rlist.phone_number }}" class="form-control" pattern="[6-9][0-9]{9}" title="Phone number must be 10 digits and cannot start with 0, 1, 2, 3, 4, or 5.">
+              </div>
+              <input type="hidden" name="new_reg_id" value="{{ rlist.reg_id }}">
+               
+                <div class="form-group">
+                  State:
+                  <input type="text" name="new_state" placeholder="State" value="{{ rlist.state }}" class="form-control" pattern="([A-Z][a-z]*)(\s[A-Z][a-z]*)*" title="Each word should start with a capital letter and contain only letters">
+                </div>
+                <div class="form-group">
+                  District:
+                  <input type="text" name="new_district" placeholder="District" value="{{ rlist.district }}" class="form-control">
+                </div>
+                
+                <div class="form-group">
+                City:
+                <input type="text" name="new_city" placeholder="City" value="{{ rlist.city }}" class="form-control" pattern="([A-Z][a-z]*)(\s[A-Z][a-z]*)*" title="Each word should start with a capital letter and contain only letters">
+              </div>
+            </div>
+            <div class="card-footer">
+                {% csrf_token %}
+                <input type="submit"class="btn btn-success">  
+                <input type="reset"class="btn btn-danger">
+              </form>
+
+        </div></div></div></div></div>
+{% endblock %}

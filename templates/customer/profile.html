@@ -1,0 +1,46 @@
+{% extends 'customer/customer_layout.html' %}
+{% load static %}
+{% block content %}
+<div class="container-fluid">
+<div class="row">
+    <!-- column -->
+    <div class="col-lg-12">
+      <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">My Profile</h4>
+            
+<div>
+  <div class="form-group">
+  Name: <td>{{ rlist.name }}</td>
+  </div>
+  
+  <div class="form-group">
+  Email: <td>{{ rlist.email }}</td>
+  
+</div>
+<div class="form-group">
+  Phone Number: <td>{{ rlist.phone_number }}</td>
+
+</div>
+<div class="form-group"></div>
+ 
+  <div class="form-group">
+    State: <td>{{ rlist.state }}</td>
+  </div>
+  <div class="form-group">
+    District: <td>{{ rlist.district }}</td>
+
+  </div>
+  
+  <div class="form-group">
+  City:<td>{{ rlist.city }}</td>
+
+</div>
+
+<form action="{% url 'edit' %}" method="post">
+  {% csrf_token %}
+<button type="submit" name="edit"> Edit </button>
+</form>
+</div>
+        </div></div></div></div></div>
+{% endblock %}

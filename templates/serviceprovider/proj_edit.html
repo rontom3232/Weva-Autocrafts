@@ -1,0 +1,47 @@
+{% extends 'serviceprovider/serviceprovider_layout.html' %}
+{% load static %}
+{% block content %}
+<div class="container-fluid">
+  
+    <div class="row">
+    
+</div>
+<div class="col-lg-5">
+  <div class="card">
+    <div class="card-body">
+      <div class="card-header">
+        <h4 class="card-title" class="card-title">EDIT PROJECT</h4>
+
+      </div>
+	<form action="{% url 'update_proj' %}"  method="post">
+		{% csrf_token %}
+        <label >category :</label>
+        <select class="form-control" name="categ">
+            <option>select</option>
+            {% for c in clist %}
+            <option value="{{c.cat_id}}"  {% if c.cat_id  == pdata.fk_cat_id %} selected="selected"
+            {% endif %}>{{c.cat_name}}</option>
+            {% endfor %}
+        </select>
+        <br>
+        <div class="form-group">
+        <tr>Project Title : 
+            <input type="text" pattern="[A-Za-z\s]+" name="proj_title" class="form-control" value="{{pdata.proj_title}}">
+            <input type="hidden" name="prjid" value="{{pdata.proj_id}}">
+        </tr>
+        
+        </div>
+        <button class="btn btn-success" type="submit">save</button>
+        <button class="btn btn-warning" type="reset">cancel</button>
+    </form>
+
+</div>
+
+  </div>
+  <!-- Card -->
+</div>
+    </div>
+</div>
+
+
+      {% endblock %}
